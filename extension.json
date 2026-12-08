@@ -1,0 +1,74 @@
+{
+    "$schema": "./node_modules/@pterodactyl/sdk/manifest.schema.json",
+    "id": "sites",
+    "name": "Сайты",
+    "version": "1.2.0",
+    "requires": {
+        "panel": "^2.0.0-dev",
+        "sdk": ">=2.0.0-beta.6 <3.0",
+        "php": "^8.3"
+    },
+    "description": "Сайты: статический хостинг (каталог, nginx, SSL, SFTP) и домены серверов с тегом WebSite (DNS, сертификат, HTTP/HTTPS).",
+    "author": "Dregomor",
+    "provider": "Sites\\SitesProvider",
+    "ui": {
+        "entry": "dist/client.js",
+        "mode": "native",
+        "prefix": "st",
+        "screens": [
+            {
+                "id": "mine",
+                "area": "account",
+                "path": "sites",
+                "nav": {
+                    "label": "Сайты",
+                    "icon": "globe"
+                }
+            },
+            {
+                "id": "site",
+                "area": "account",
+                "path": "sites/$site"
+            },
+            {
+                "id": "admin",
+                "area": "admin",
+                "path": "sites",
+                "nav": {
+                    "label": "Сайты",
+                    "icon": "globe"
+                }
+            },
+            {
+                "id": "domain",
+                "area": "server",
+                "path": "domain",
+                "nav": {
+                    "label": "Домен",
+                    "icon": "globe-lock"
+                },
+                "permission": [
+                    "ext.sites.domain"
+                ],
+                "when": {
+                    "eggTags": {
+                        "any": [
+                            "website"
+                        ]
+                    }
+                }
+            },
+            {
+                "id": "server-local",
+                "area": "admin",
+                "parent": "admin.server",
+                "path": "sites",
+                "nav": {
+                    "label": "Сайты",
+                    "icon": "globe"
+                }
+            }
+        ]
+    },
+    "icon": "globe"
+}
