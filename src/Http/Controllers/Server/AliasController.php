@@ -106,7 +106,7 @@ class AliasController
             throw ValidationException::withMessages(['alias' => $check['message']]);
         }
         AliasCheck::query()->updateOrCreate(['allocation_id' => $allocation->id], [
-            'alias' => $alias, 'source' => 'verified', 'resolved_ips' => $check['a'], 'verified_at' => now(),
+            'alias' => $alias, 'source' => 'verified', 'resolved_ips' => array_merge($check['a'], $check['aaaa']), 'verified_at' => now(),
         ]);
     }
 
